@@ -490,7 +490,8 @@
     .preview-card {
       position: sticky;
       top: 14px;
-      overflow: hidden;
+      max-height: calc(100vh - 28px);
+      overflow-y: auto;
     }
 
     .pv-title {
@@ -595,12 +596,21 @@
       border-color: var(--accent);
     }
 
+    .pv-sticky-top {
+      position: sticky;
+      top: -14px;
+      background: var(--card);
+      z-index: 5;
+      padding: 14px 0 10px;
+      margin: -14px 0 10px;
+    }
+
     .pv-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 0;
     }
 
     .video-wrap {
@@ -1175,18 +1185,20 @@
         : `https://www.tiktok.com/player/v1/${ttId}`;
 
       el.innerHTML = `
-    <div class="pv-head">
-      <div class="pv-title" style="margin:0;">${item.banjar}</div>
-      <button class="mobile-close" onclick="closeMobilePreview()">Tutup</button>
-    </div>
-
-    ${isVideoOpen ? `
-      ${(igId && ttId) ? `
-        <div style="display:flex;gap:6px;margin-bottom:8px;">
+    <div class="pv-sticky-top">
+      <div class="pv-head">
+        <div class="pv-title" style="margin:0;">${item.banjar}</div>
+        <button class="mobile-close" onclick="closeMobilePreview()">Tutup</button>
+      </div>
+      ${(isVideoOpen && igId && ttId) ? `
+        <div style="display:flex;gap:6px;margin-top:10px;">
           <button class="chip ${activeSrc === 'ig' ? 'active' : ''}" style="flex:1;justify-content:center;" onclick="toggleVideoPreview(${item.row}, 'ig')">Instagram</button>
           <button class="chip ${activeSrc === 'tt' ? 'active' : ''}" style="flex:1;justify-content:center;" onclick="toggleVideoPreview(${item.row}, 'tt')">TikTok</button>
         </div>
       ` : ""}
+    </div>
+
+    ${isVideoOpen ? `
       <div class="video-wrap" style="${activeSrc === 'ig' ? 'aspect-ratio:auto;height:520px;background:#fff;' : ''}">
         <iframe src="${embedUrl}" allow="fullscreen; autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe>
       </div>
