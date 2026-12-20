@@ -586,25 +586,127 @@
     }
     .mini-copy:hover { border-color: var(--accent); color: var(--text); }
 
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 460px;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+    .video-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .mobile-close {
+      display: none;
+    }
+    .mobile-backdrop {
+      display: none;
+    }
+
     @media (max-width: 768px) {
-      body { padding: 10px; }
-      .top { gap: 8px; margin-bottom: 10px; }
-      .tabs { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
-      .tab { white-space: nowrap; padding: 8px 12px; font-size: 12px; }
-      .controls { width: 100%; justify-content: space-between; }
-      .controls .btn { flex: 1; justify-content: center; padding: 7px 8px; font-size: 11.5px; }
-      .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-      .stat { padding: 8px 10px; }
-      .stat .v { font-size: 17px; }
-      .panel { padding: 10px; }
-      .search-input { flex: 1; width: auto; min-width: 130px; }
-      .table-wrap { max-height: 48vh; }
-      th, td { padding: 6px 6px; font-size: 12px; }
-      th:nth-child(3), td:nth-child(3),
-      th:nth-child(7), td:nth-child(7),
-      th:nth-child(8), td:nth-child(8) { display: none; }
-      .preview-card { position: static; }
-      .cap-box { max-height: 180px; }
+      body { padding: 12px; }
+      .top { gap: 10px; margin-bottom: 12px; }
+      .tabs {
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        gap: 6px;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+      }
+      .tabs::-webkit-scrollbar { display: none; }
+      .tab { white-space: nowrap; padding: 9px 13px; font-size: 12.5px; flex-shrink: 0; }
+      .controls { width: 100%; gap: 6px; }
+      .controls .btn { flex: 1; justify-content: center; padding: 9px 8px; font-size: 12px; min-height: 38px; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+      .stat { padding: 10px 12px; }
+      .stat .v { font-size: 18px; }
+      .panel { padding: 12px; border-radius: 12px; }
+
+      .date-search-bar { flex-direction: column; align-items: stretch !important; gap: 10px !important; }
+      .date-search-bar .toolbar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+      }
+      .date-search-bar .toolbar::-webkit-scrollbar { display: none; }
+      .chip { white-space: nowrap; flex-shrink: 0; padding: 7px 12px; font-size: 12.5px; }
+      .search-row { width: 100%; }
+      .search-input { flex: 1; width: auto; min-width: 0; padding: 9px 12px; font-size: 13px; }
+      .search-row .btn { padding: 9px 12px; font-size: 12.5px; }
+
+      /* Card-based list on mobile instead of cramped table */
+      .table-wrap { max-height: none; border: none; overflow: visible; }
+      table, tbody { display: block; width: 100%; }
+      thead { display: none; }
+      tbody { display: flex; flex-direction: column; gap: 8px; }
+      tr {
+        display: grid;
+        grid-template-columns: 28px 1fr auto;
+        grid-template-areas:
+          "chk name act"
+          "chk meta act";
+        align-items: center;
+        gap: 2px 8px;
+        background: var(--card2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+      }
+      tr.selected { border-color: var(--accent); background: var(--card2); }
+      td { border: none !important; padding: 0 !important; background: transparent !important; }
+      td:nth-child(1) { grid-area: chk; }
+      td:nth-child(1) input { width: 18px; height: 18px; accent-color: var(--accent); }
+      td:nth-child(4) { grid-area: name; font-size: 14px; line-height: 1.3; }
+      td:nth-child(5) { grid-area: meta; font-size: 12px; color: var(--muted); }
+      td:nth-child(9) { grid-area: act; }
+      td:nth-child(9) .btn { padding: 8px 12px; font-size: 12.5px; min-height: 36px; }
+      td:nth-child(2), td:nth-child(3), td:nth-child(6), td:nth-child(7), td:nth-child(8) { display: none; }
+
+      /* Mobile bottom-sheet modal for Preview */
+      .mobile-backdrop.open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.65);
+        z-index: 40;
+      }
+      .preview-card {
+        display: none;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: auto;
+        max-height: 86vh;
+        overflow-y: auto;
+        z-index: 50;
+        border-radius: 18px 18px 0 0;
+        padding: 16px;
+        box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.45);
+      }
+      .preview-card.mobile-open { display: block; }
+      .mobile-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--card2);
+        border: 1px solid var(--border);
+        color: var(--text);
+        border-radius: 8px;
+        padding: 5px 10px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .video-wrap { max-height: 420px; }
     }
 
     .toast {
@@ -665,6 +767,7 @@
 
     <div class="main-grid">
       <div class="panel" id="leftPanel"></div>
+      <div class="mobile-backdrop" id="mobileBackdrop" onclick="closeMobilePreview()"></div>
       <div class="panel preview-card" id="previewPanel"></div>
     </div>
   </div>
@@ -750,22 +853,62 @@
       return out;
     }
 
+    let showVideoForRow = null;
+    let mobilePreviewOpen = false;
+
+    window.closeMobilePreview = () => {
+      mobilePreviewOpen = false;
+      showVideoForRow = null;
+      document.getElementById("previewPanel")?.classList.remove("mobile-open");
+      document.getElementById("mobileBackdrop")?.classList.remove("open");
+    };
+
+    window.selectRowItem = (rowNum, openModal) => {
+      if (selectedRow !== rowNum) showVideoForRow = null;
+      selectedRow = rowNum;
+      if (openModal && window.innerWidth <= 768) mobilePreviewOpen = true;
+      render();
+    };
+
+    window.toggleVideoPreview = (rowNum) => {
+      showVideoForRow = (showVideoForRow === rowNum) ? null : rowNum;
+      renderPreview((STATE.data[activeTab] || []).find(x => x.row === selectedRow));
+    };
+
+    function getTikTokId(url) {
+      const m = (url || "").match(/\/video\/(\d+)/);
+      return m ? m[1] : "";
+    }
+
     function renderPreview(item) {
       const tab = TABS.find(t => t.id === activeTab);
       const el = document.getElementById("previewPanel");
+      const bd = document.getElementById("mobileBackdrop");
+      if (mobilePreviewOpen && window.innerWidth <= 768) {
+        el.classList.add("mobile-open");
+        if (bd) bd.classList.add("open");
+      } else {
+        el.classList.remove("mobile-open");
+        if (bd) bd.classList.remove("open");
+      }
       if (!item) {
         el.innerHTML = `<div style="color:var(--muted);font-size:13px;">Klik baris mana saja untuk melihat <b>Live Preview</b>.</div>`;
         return;
       }
-      const targetCell = tab.mode === "links_only" ? `N${item.row}:O${item.row}` : `E${item.row} & G${item.row}:H${item.row}`;
-      const isDone = !!doneRows[activeTab + "_" + item.row];
-      const badge = isDone
-        ? `<span class="badge b-in">${IC.check} Sudah Dipaste</span>`
-        : ((item.ig || item.tt) ? `<span class="badge b-ready">${IC.dot} Siap Paste</span>` : `<span class="badge b-miss">${IC.clock} Belum Tayang</span>`);
+      const ttId = getTikTokId(item.tt);
+      const isVideoOpen = ttId && showVideoForRow === item.row;
 
-      const hasUploadDt = item.upload_dt && item.upload_dt !== "-" && !item.upload_dt.startsWith("http");
       el.innerHTML = `
-    <div class="pv-title" style="margin-bottom:12px;">${item.banjar}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+      <div class="pv-title" style="margin:0;">${item.banjar}</div>
+      <button class="mobile-close" onclick="closeMobilePreview()">Tutup</button>
+    </div>
+
+    ${isVideoOpen ? `
+      <div class="video-wrap">
+        <iframe src="https://www.tiktok.com/player/v1/${ttId}?autoplay=1" allow="fullscreen; autoplay" allowfullscreen></iframe>
+      </div>
+    ` : ""}
 
     <div class="diff-box">
       <div class="diff-head">
@@ -785,9 +928,12 @@
 
     ${item.caption ? `<div class="cap-box">${highlightBanjar(item.caption, item.banjar)}</div>` : ""}
 
-    <div style="display:flex;gap:8px;width:100%;">
-      ${item.tt ? `<a class="btn" style="flex:1;justify-content:center;" href="${item.tt}" target="_blank">${IC.play} Buka TikTok</a>` : ""}
-      ${item.ig ? `<a class="btn" style="flex:1;justify-content:center;" href="${item.ig}" target="_blank">${IC.play} Buka IG</a>` : ""}
+    <div style="display:flex;flex-direction:column;gap:8px;width:100%;">
+      ${ttId ? `<button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="toggleVideoPreview(${item.row})">${IC.play} ${isVideoOpen ? 'Tutup Preview Video' : 'Preview Video'}</button>` : ""}
+      <div style="display:flex;gap:8px;width:100%;">
+        ${item.tt ? `<a class="btn" style="flex:1;justify-content:center;" href="${item.tt}" target="_blank">${IC.play} Buka TikTok</a>` : ""}
+        ${item.ig ? `<a class="btn" style="flex:1;justify-content:center;" href="${item.ig}" target="_blank">${IC.play} Buka IG</a>` : ""}
+      </div>
     </div>
   `;
     }
@@ -836,7 +982,7 @@
           ? `<span class="badge b-in">${IC.check} Selesai</span>`
           : ((x.ig || x.tt) ? `<span class="badge b-ready">${IC.dot} Siap</span>` : `<span class="badge b-miss">${IC.clock} Belum</span>`);
         return `
-      <tr data-row="${x.row}" class="${x.row === selectedRow ? "selected" : ""} ${isDone ? "done" : ""}" onclick="selectedRow=${x.row};render()">
+      <tr data-row="${x.row}" class="${x.row === selectedRow ? "selected" : ""} ${isDone ? "done" : ""}" onclick="selectRowItem(${x.row}, true)">
         <td onclick="event.stopPropagation()"><input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleDone('${tab.id}',${x.row})" /></td>
         <td class="row-num">Row ${x.row}</td>
         <td>${x.shoot.replace(" 2026", "")}</td>
@@ -854,13 +1000,13 @@
       const selPos = wasFocused ? document.activeElement.selectionStart : null;
 
       document.getElementById("leftPanel").innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+    <div class="date-search-bar" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
       <div class="toolbar" style="margin:0;">
         ${Object.entries(byDay).map(([d, arr]) =>
-          `<button class="chip ${!q && filterDate === d ? 'active' : ''}" onclick="filterDate='${d}';window.searchQuery='';selectedRow=null;render()">${d.replace(' Desember 2026', ' Des')} (${arr.length})</button>`
+          `<button class="chip ${!q && filterDate === d ? 'active' : ''}" onclick="filterDate='${d}';window.searchQuery='';selectedRow=null;showVideoForRow=null;render()">${d.replace(' Desember 2026', ' Des')} (${arr.length})</button>`
         ).join("")}
       </div>
-      <div style="display:flex;align-items:center;gap:6px;">
+      <div class="search-row" style="display:flex;align-items:center;gap:6px;">
         <input id="searchBox" class="search-input" type="text" placeholder="Cari banjar / @stt..." value="${(window.searchQuery || '').replace(/"/g, '&quot;')}" oninput="window.searchQuery=this.value;render()" />
         <button class="btn btn-sm" onclick="copyWA()" title="Salin format WA untuk tanggal aktif">${IC.copy} Copy WA</button>
       </div>
