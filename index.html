@@ -1006,13 +1006,7 @@
 
     ${item.caption ? `<div class="cap-box">${highlightBanjar(item.caption, item.banjar)}</div>` : ""}
 
-    <div style="display:flex;flex-direction:column;gap:8px;width:100%;">
-      ${hasVideo ? `<button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="toggleVideoPreview(${item.row})">${IC.play} ${isVideoOpen ? 'Tutup Preview Video' : 'Preview Video'}</button>` : ""}
-      <div style="display:flex;gap:8px;width:100%;">
-        ${item.tt ? `<a class="btn" style="flex:1;justify-content:center;" href="${item.tt}" target="_blank">${IC.play} Buka TikTok</a>` : ""}
-        ${item.ig ? `<a class="btn" style="flex:1;justify-content:center;" href="${item.ig}" target="_blank">${IC.play} Buka IG</a>` : ""}
-      </div>
-    </div>
+    ${hasVideo ? `<button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="toggleVideoPreview(${item.row})">${IC.play} ${isVideoOpen ? 'Tutup Preview Video' : 'Preview Video'}</button>` : ""}
   `;
     }
 
