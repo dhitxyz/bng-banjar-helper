@@ -610,8 +610,14 @@
     }
 
     @media (max-width: 768px) {
-      body { padding: 12px; }
-      .top { gap: 10px; margin-bottom: 12px; }
+      body {
+        padding: 10px 12px 24px;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body.modal-open { overflow: hidden; }
+      .hide-sm { display: none; }
+
+      .top { gap: 8px; margin-bottom: 10px; }
       .tabs {
         width: 100%;
         overflow-x: auto;
@@ -619,30 +625,46 @@
         gap: 6px;
         padding-bottom: 2px;
         scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
       }
       .tabs::-webkit-scrollbar { display: none; }
-      .tab { white-space: nowrap; padding: 9px 13px; font-size: 12.5px; flex-shrink: 0; }
-      .controls { width: 100%; gap: 6px; }
-      .controls .btn { flex: 1; justify-content: center; padding: 9px 8px; font-size: 12px; min-height: 38px; }
-      .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-      .stat { padding: 10px 12px; }
-      .stat .v { font-size: 18px; }
-      .panel { padding: 12px; border-radius: 12px; }
+      .tab { white-space: nowrap; padding: 8px 12px; font-size: 12.5px; flex-shrink: 0; border-radius: 9px; }
 
-      .date-search-bar { flex-direction: column; align-items: stretch !important; gap: 10px !important; }
+      .controls { width: 100%; gap: 6px; flex-wrap: nowrap; }
+      .controls .btn {
+        flex: 1;
+        justify-content: center;
+        padding: 8px 8px;
+        font-size: 12px;
+        min-height: 36px;
+        white-space: nowrap;
+      }
+      .controls #themeBtn { flex: 0 0 auto; padding: 8px 11px; }
+
+      /* Compact 4-column stats strip so list appears immediately above the fold */
+      .stats-bar { grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+      .stat { padding: 8px 6px; text-align: center; border-radius: 9px; }
+      .stat .k { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .stat .v { font-size: 15px; margin-top: 2px; }
+      .prog { height: 4px; margin-top: 4px; }
+
+      .panel { padding: 10px; border-radius: 12px; }
+
+      .date-search-bar { flex-direction: column; align-items: stretch !important; gap: 8px !important; margin-bottom: 10px !important; }
       .date-search-bar .toolbar {
         flex-wrap: nowrap;
         overflow-x: auto;
         padding-bottom: 2px;
         scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
       }
       .date-search-bar .toolbar::-webkit-scrollbar { display: none; }
-      .chip { white-space: nowrap; flex-shrink: 0; padding: 7px 12px; font-size: 12.5px; }
-      .search-row { width: 100%; }
-      .search-input { flex: 1; width: auto; min-width: 0; padding: 9px 12px; font-size: 13px; }
-      .search-row .btn { padding: 9px 12px; font-size: 12.5px; }
+      .chip { white-space: nowrap; flex-shrink: 0; padding: 7px 12px; font-size: 12px; }
+      .search-row { width: 100%; gap: 6px; }
+      .search-input { flex: 1; width: auto; min-width: 0; padding: 9px 12px; font-size: 16px; border-radius: 9px; }
+      .search-row .btn { padding: 9px 12px; font-size: 12.5px; min-height: 40px; white-space: nowrap; }
 
-      /* Card-based list on mobile instead of cramped table */
+      /* Native-feel card list on mobile */
       .table-wrap { max-height: none; border: none; overflow: visible; }
       table, tbody { display: block; width: 100%; }
       thead { display: none; }
@@ -652,30 +674,35 @@
         grid-template-columns: 28px 1fr auto;
         grid-template-areas:
           "chk name act"
-          "chk meta act";
+          "chk stt act"
+          "chk pills act";
         align-items: center;
-        gap: 2px 8px;
+        gap: 3px 8px;
         background: var(--card2);
         border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 10px 12px;
+        border-radius: 11px;
+        padding: 11px 12px;
+        transition: transform .1s ease, border-color .15s ease;
       }
+      tr:active { transform: scale(0.99); }
       tr.selected { border-color: var(--accent); background: var(--card2); }
       td { border: none !important; padding: 0 !important; background: transparent !important; }
-      td:nth-child(1) { grid-area: chk; }
-      td:nth-child(1) input { width: 18px; height: 18px; accent-color: var(--accent); }
-      td:nth-child(4) { grid-area: name; font-size: 14px; line-height: 1.3; }
-      td:nth-child(5) { grid-area: meta; font-size: 12px; color: var(--muted); }
+      td:nth-child(1) { grid-area: chk; display: flex; align-items: center; }
+      td:nth-child(1) input { width: 20px; height: 20px; accent-color: var(--accent); }
+      td:nth-child(4) { grid-area: name; font-size: 14px; line-height: 1.25; }
+      td:nth-child(5) { grid-area: stt; font-size: 12px; color: var(--muted); }
+      td:nth-child(6) { grid-area: pills; display: flex !important; align-items: center; gap: 6px; margin-top: 2px; }
       td:nth-child(9) { grid-area: act; }
-      td:nth-child(9) .btn { padding: 8px 12px; font-size: 12.5px; min-height: 36px; }
-      td:nth-child(2), td:nth-child(3), td:nth-child(6), td:nth-child(7), td:nth-child(8) { display: none; }
+      td:nth-child(9) .btn { padding: 8px 12px; font-size: 12.5px; min-height: 38px; border-radius: 8px; }
+      td:nth-child(2), td:nth-child(3), td:nth-child(7), td:nth-child(8) { display: none; }
 
       /* Mobile bottom-sheet modal for Preview */
       .mobile-backdrop.open {
         display: block;
         position: fixed;
         inset: 0;
-        background: rgba(0, 0, 0, 0.65);
+        background: rgba(0, 0, 0, 0.68);
+        backdrop-filter: blur(2px);
         z-index: 40;
       }
       .preview-card {
@@ -685,12 +712,22 @@
         right: 0;
         bottom: 0;
         top: auto;
-        max-height: 86vh;
+        max-height: 88vh;
         overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
         z-index: 50;
-        border-radius: 18px 18px 0 0;
-        padding: 16px;
-        box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.45);
+        border-radius: 20px 20px 0 0;
+        padding: 12px 16px max(20px, env(safe-area-inset-bottom));
+        box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.55);
+      }
+      .preview-card::before {
+        content: "";
+        display: block;
+        width: 40px;
+        height: 4px;
+        border-radius: 999px;
+        background: var(--border);
+        margin: 0 auto 12px;
       }
       .preview-card.mobile-open { display: block; }
       .mobile-close {
@@ -701,12 +738,23 @@
         border: 1px solid var(--border);
         color: var(--text);
         border-radius: 8px;
-        padding: 5px 10px;
-        font-size: 12px;
+        padding: 6px 12px;
+        min-height: 34px;
+        font-size: 12.5px;
         font-weight: 600;
         cursor: pointer;
       }
-      .video-wrap { max-height: 420px; }
+      .pv-title { font-size: 16px; }
+      .diff-box { padding: 10px 11px; }
+      .mini-copy { padding: 5px 10px; font-size: 11.5px; }
+      .video-wrap { max-height: 460px; }
+
+      .toast {
+        left: 14px;
+        right: 14px;
+        bottom: max(16px, env(safe-area-inset-bottom));
+        text-align: center;
+      }
     }
 
     .toast {
@@ -752,7 +800,7 @@
             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
             <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-          </svg> Sheet Sumber (Shooting)</a>
+          </svg> Sheet Sumber<span class="hide-sm"> (Shooting)</span></a>
         <a class="btn btn-primary"
           href="https://docs.google.com/spreadsheets/d/116LigaQoTDB3k2sgFknWk80dKalfYtExBIkpirwAnuE/edit"
           target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -760,7 +808,7 @@
             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
             <polyline points="15 3 21 3 21 9" />
             <line x1="10" x2="21" y1="14" y2="3" />
-          </svg> Sheet Asli (Workdesk)</a>
+          </svg> Sheet Asli<span class="hide-sm"> (Workdesk)</span></a>
       </div>
     </div>
     <div class="stats-bar" id="statsBar"></div>
@@ -860,6 +908,7 @@
     window.closeMobilePreview = () => {
       mobilePreviewOpen = false;
       showVideoForRow = null;
+      document.body.classList.remove("modal-open");
       document.getElementById("previewPanel")?.classList.remove("mobile-open");
       document.getElementById("mobileBackdrop")?.classList.remove("open");
     };
@@ -902,9 +951,11 @@
       if (mobilePreviewOpen && window.innerWidth <= 768) {
         el.classList.add("mobile-open");
         if (bd) bd.classList.add("open");
+        document.body.classList.add("modal-open");
       } else {
         el.classList.remove("mobile-open");
         if (bd) bd.classList.remove("open");
+        document.body.classList.remove("modal-open");
       }
       if (!item) {
         el.innerHTML = `<div style="color:var(--muted);font-size:13px;">Klik baris mana saja untuk melihat <b>Live Preview</b>.</div>`;
