@@ -854,6 +854,7 @@
     }
 
     let showVideoForRow = null;
+    let videoSource = "ig";
     let mobilePreviewOpen = false;
 
     window.closeMobilePreview = () => {
@@ -870,13 +871,27 @@
       render();
     };
 
-    window.toggleVideoPreview = (rowNum) => {
-      showVideoForRow = (showVideoForRow === rowNum) ? null : rowNum;
+    window.toggleVideoPreview = (rowNum, forceSource) => {
+      if (forceSource) {
+        videoSource = forceSource;
+        showVideoForRow = rowNum;
+      } else {
+        const item = (STATE.data[activeTab] || []).find(x => x.row === rowNum);
+        const igId = getIgShortcode(item?.ig);
+        const ttId = getTikTokId(item?.tt);
+        videoSource = igId ? "ig" : (ttId ? "tt" : "ig");
+        showVideoForRow = (showVideoForRow === rowNum) ? null : rowNum;
+      }
       renderPreview((STATE.data[activeTab] || []).find(x => x.row === selectedRow));
     };
 
     function getTikTokId(url) {
       const m = (url || "").match(/\/video\/(\d+)/);
+      return m ? m[1] : "";
+    }
+
+    function getIgShortcode(url) {
+      const m = (url || "").match(/\/(?:reel|p)\/([A-Za-z0-9_-]+)/);
       return m ? m[1] : "";
     }
 
@@ -896,7 +911,13 @@
         return;
       }
       const ttId = getTikTokId(item.tt);
-      const isVideoOpen = ttId && showVideoForRow === item.row;
+      const igId = getIgShortcode(item.ig);
+      const hasVideo = Boolean(igId || ttId);
+      const isVideoOpen = hasVideo && showVideoForRow === item.row;
+      const activeSrc = (videoSource === "ig" && igId) ? "ig" : (ttId ? "tt" : "ig");
+      const embedUrl = activeSrc === "ig"
+        ? `https://www.instagram.com/reel/${igId}/embed/`
+        : `https://www.tiktok.com/player/v1/${ttId}`;
 
       el.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
@@ -905,8 +926,14 @@
     </div>
 
     ${isVideoOpen ? `
-      <div class="video-wrap">
-        <iframe src="https://www.tiktok.com/player/v1/${ttId}?autoplay=1" allow="fullscreen; autoplay" allowfullscreen></iframe>
+      ${(igId && ttId) ? `
+        <div style="display:flex;gap:6px;margin-bottom:8px;">
+          <button class="chip ${activeSrc === 'ig' ? 'active' : ''}" style="flex:1;justify-content:center;" onclick="toggleVideoPreview(${item.row}, 'ig')">Instagram</button>
+          <button class="chip ${activeSrc === 'tt' ? 'active' : ''}" style="flex:1;justify-content:center;" onclick="toggleVideoPreview(${item.row}, 'tt')">TikTok</button>
+        </div>
+      ` : ""}
+      <div class="video-wrap" style="${activeSrc === 'ig' ? 'aspect-ratio:auto;height:520px;background:#fff;' : ''}">
+        <iframe src="${embedUrl}" allow="fullscreen; autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe>
       </div>
     ` : ""}
 
@@ -929,7 +956,7 @@
     ${item.caption ? `<div class="cap-box">${highlightBanjar(item.caption, item.banjar)}</div>` : ""}
 
     <div style="display:flex;flex-direction:column;gap:8px;width:100%;">
-      ${ttId ? `<button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="toggleVideoPreview(${item.row})">${IC.play} ${isVideoOpen ? 'Tutup Preview Video' : 'Preview Video'}</button>` : ""}
+      ${hasVideo ? `<button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="toggleVideoPreview(${item.row})">${IC.play} ${isVideoOpen ? 'Tutup Preview Video' : 'Preview Video'}</button>` : ""}
       <div style="display:flex;gap:8px;width:100%;">
         ${item.tt ? `<a class="btn" style="flex:1;justify-content:center;" href="${item.tt}" target="_blank">${IC.play} Buka TikTok</a>` : ""}
         ${item.ig ? `<a class="btn" style="flex:1;justify-content:center;" href="${item.ig}" target="_blank">${IC.play} Buka IG</a>` : ""}
